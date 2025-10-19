@@ -1,0 +1,146 @@
+ <!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Chúc mừng 20/11</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    font-family: "Dancing Script", cursive;
+    background: linear-gradient(180deg,#fff9f9,#ffe2ec);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    color: #444;
+    overflow: hidden;
+  }
+  .screen {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    background: linear-gradient(180deg,#fff9f9,#ffe2ec);
+    opacity: 0;
+    transition: opacity .8s ease;
+  }
+  .screen.active {
+    opacity: 1;
+    z-index: 10;
+  }
+  .text {
+    font-size: 50px;
+    line-height: 1.4;
+    min-height: 40px;
+  }
+  img {
+    width: 70px;
+    vertical-align: middle;
+  }
+  h1 {
+    font-size: 48px;
+    color: #e88a3e;
+    opacity: 0;
+    transition: opacity 1s ease;
+  }
+  .highlight {
+    color: #e83e8c;
+    font-weight: 700;
+    font-size: 1.3em;
+  }
+  .sunflower {
+    width: 250px;
+    margin-top: 20px;
+    animation: bloom 2s ease-in-out;
+  }
+  @keyframes bloom {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  @media (max-width:480px){
+    .text { font-size: 17px; }
+    img { width: 35px; }
+    h1 { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+  <div class="screen active" id="screen1">
+    <div class="text" id="line1"></div>
+  </div>
+
+  <div class="screen" id="screen2">
+    <div class="text" id="line2"></div>
+  </div>
+
+  <div class="screen" id="screen3">
+    <h1 id="greeting">Tặng cô 1 bông hướng dương để cô luôn tỏa sáng như bông hướng dương đó. Chúc cô 20/11 vui vẻ </h1>
+    <img src="tanghoa.png" alt="bông hướng dương" class="sunflower">
+  </div>
+
+  <script>
+    const pages = [
+      { el: document.getElementById('line1'),
+        words: ['100', '<img src="1bonghoa.png" alt="bông hoa">', 'khoe', 'sắc']
+      },
+      { el: document.getElementById('line2'),
+        words: [
+          'Nhưng', 'chỉ', 'có', '<span class="highlight">cô</span>',
+          'là', '<img src="1bonghoa.png" alt="bông hoa">',
+          '<span class="highlight">đẹp nhất.</span>'
+        ]
+      }
+    ];
+
+    const screens = [
+      document.getElementById('screen1'),
+      document.getElementById('screen2'),
+      document.getElementById('screen3')
+    ];
+
+    const greeting = document.getElementById('greeting');
+
+    let current = 0;
+    const wordSpeed = 195;
+    const nextPageDelay = 800;
+
+    function typePage() {
+      if (current >= pages.length) {
+        showScreen(2);
+        setTimeout(()=> greeting.style.opacity = 1, 400);
+        return;
+      }
+
+      const { el, words } = pages[current];
+      el.innerHTML = '';
+      let w = 0;
+
+      const typer = setInterval(() => {
+        el.innerHTML += words[w] + ' ';
+        w++;
+        if (w >= words.length) {
+          clearInterval(typer);
+          setTimeout(() => {
+            showScreen(current + 1);
+            current++;
+            typePage();
+          }, nextPageDelay);
+        }
+      }, wordSpeed);
+    }
+
+    function showScreen(i) {
+      screens.forEach((s, idx) => s.classList.toggle('active', idx === i));
+    }
+
+    setTimeout(typePage, 700);
+  </script>
+</body>
+</html>
